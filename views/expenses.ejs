@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<!-- Expenses page -->
+<div class="container mt-5">
+
+    <h1>My Expenses</h1>
+    <p>View and manage your daily expenses.</p>
+
+    <!-- Expenses table -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Amount ($)</th>
+                <th>Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% for (var i = 0; i < expenses.length; i++) { %>
+                <tr>
+                    <td><%= expenses[i].name %></td>
+                    <td><%= expenses[i].category %></td>
+                    <td><%= expenses[i].amount %></td>
+                    <td><%= expenses[i].date.toDateString() %></td>
+                    <td><%= expenses[i].description %></td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+</div>
+
+<%- include('partials/footer') %>

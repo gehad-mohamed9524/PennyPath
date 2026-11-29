@@ -10,6 +10,9 @@ require('./config/db');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
+// Import the expenses router
+var expensesRouter = require('./routes/expenses');
+
 var app = express();
 
 // view engine setup
@@ -27,6 +30,9 @@ app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstra
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+
+// Set up the expenses route
+app.use('/expenses', expensesRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
