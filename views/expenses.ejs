@@ -7,6 +7,9 @@
     <h1>My Expenses</h1>
     <p>View and manage your daily expenses.</p>
 
+    <!-- Button to add a new expense -->
+    <a href="/expenses/add" class="btn btn-primary mb-3">Add Expense</a>
+
     <!-- Expenses table -->
     <table class="table table-bordered table-striped">
         <thead>
@@ -25,7 +28,7 @@
                     <td><%= expenses[i].name %></td>
                     <td><%= expenses[i].category %></td>
                     <td><%= expenses[i].amount %></td>
-                    <td><%= expenses[i].date.toDateString() %></td>
+                    <td><%= expenses[i].date.toUTCString().slice(0, 16) %></td>
                     <td><%= expenses[i].description %></td>
                 </tr>
             <% } %>

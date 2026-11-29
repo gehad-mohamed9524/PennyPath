@@ -18,10 +18,37 @@ router.get('/', function(req, res, next) {
     });
 });
 
+// Display the add expense form
+router.get('/add', function(req, res, next) {
+    res.render('add', {
+        title: 'Add Expense'
+    });
+});
 
+// Save a new expense to the database
+router.post('/add', function(req, res, next) {
 
+    // Create a new expense using the submitted form data
+    var newExpense = new Expense({
+        name: req.body.name,
+        category: req.body.category,
+        amount: req.body.amount,
+        date: req.body.date,
+        description: req.body.description
+    });
 
+    // Save the new expense to MongoDB
+    newExpense.save().then(function() {
 
+        // Return to the expenses page after saving
+        res.redirect('/expenses');
 
-// Export the router
+    }).catch(function(err) {
+
+        // Handle errors if the expense cannot be saved
+        next(err);
+
+    });
+});
+
 module.exports = router;
