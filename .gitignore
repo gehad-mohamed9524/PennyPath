@@ -1,0 +1,5 @@
+# Ignore installed Node.js packages
+node_modules/
+
+# Ignore environment variables and database credentials
+.env
