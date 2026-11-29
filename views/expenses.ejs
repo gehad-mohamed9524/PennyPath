@@ -34,11 +34,15 @@
                     <td><%= expenses[i].date.toUTCString().slice(0, 16) %></td>
                     <td><%= expenses[i].description %></td>
 
-                <!-- Edit button for the selected expense -->
+                <!-- Action buttons for the selected expense -->
                 <td>
+                    <!-- Edit the selected expense -->
                     <a href="/expenses/edit/<%= expenses[i]._id %>" class="btn btn-primary btn-sm">Edit</a>
-                </td>
 
+                    <!-- Open the delete confirmation page -->
+                    <a href="/expenses/delete/<%= expenses[i]._id %>" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+                
                 </tr>
             <% } %>
         </tbody>

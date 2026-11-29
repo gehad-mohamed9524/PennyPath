@@ -104,4 +104,48 @@ router.post('/edit/:id', function(req, res, next) {
     });
 });
 
+// Display the delete confirmation page
+router.get('/delete/:id', function(req, res, next) {
+
+    // Get the ID of the selected expense
+    var id = req.params.id;
+
+    // Find the selected expense in the database
+    Expense.findById(id).then(function(expense) {
+
+        // Display the confirmation page with the expense details
+        res.render('delete', {
+            title: 'Delete Expense',
+            expense: expense
+        });
+
+    }).catch(function(err) {
+
+        // Handle errors when retrieving the expense
+        next(err);
+
+    });
+});
+
+// Delete the selected expense from the database
+router.post('/delete/:id', function(req, res, next) {
+
+    // Get the ID of the selected expense
+    var id = req.params.id;
+
+    // Find and delete the expense using its ID
+    Expense.findByIdAndDelete(id).then(function() {
+
+        // Return to the expenses page after deleting
+        res.redirect('/expenses');
+
+    }).catch(function(err) {
+
+        // Handle errors if the expense cannot be deleted
+        next(err);
+
+    });
+});
+
+
 module.exports = router;
