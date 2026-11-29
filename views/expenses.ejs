@@ -1,53 +1,115 @@
+
+<!-- Include header and navigation -->
 <%- include('partials/header') %>
 <%- include('partials/main_nav') %>
 
 <!-- Expenses page -->
 <div class="container mt-5">
 
+    <!-- Page heading -->
     <h1>My Expenses</h1>
     <p>View and manage your daily expenses.</p>
+
+    <!-- Allow the user to enter a spending budget -->
+    <div class="mb-3">
+        <label for="budget" class="form-label">Enter Your Budget ($)</label>
+        <input type="number" class="form-control" id="budget" min="0" step="0.01" placeholder="Enter your budget">
+    </div>
+
+    <!-- Budget summary -->
+    <div class="row mb-3">
+
+        <!-- Display the total amount spent -->
+        <div class="col-md-6">
+            <div class="card budget-card p-3 mb-3">
+                <h4>Total Expenses</h4>
+                <h2>$<%= totalExpenses %></h2>
+            </div>
+        </div>
+
+        <!-- Display the remaining budget -->
+        <div class="col-md-6">
+            <div class="card budget-card p-3 mb-3">
+                <h4>Remaining Budget</h4>
+                <h2 id="remainingBudget">--</h2>
+            </div>
+        </div>
+
+    </div>
 
     <!-- Button to add a new expense -->
     <a href="/expenses/add" class="btn btn-primary mb-3">Add Expense</a>
 
-    <!-- Expenses table -->
-    <table class="table table-bordered table-striped">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Category</th>
-                <th>Amount ($)</th>
-                <th>Date</th>
-                <th>Description</th>
+    <!-- Make the table responsive on smaller screens -->
+    <div class="table-responsive">
 
-                <!-- Column for expense management buttons -->
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <!-- Expenses table -->
+        <table class="table table-bordered table-striped">
 
-        <tbody>
-            <% for (var i = 0; i < expenses.length; i++) { %>
+            <!-- Table headings -->
+            <thead>
                 <tr>
-                    <td><%= expenses[i].name %></td>
-                    <td><%= expenses[i].category %></td>
-                    <td><%= expenses[i].amount %></td>
-                    <td><%= expenses[i].date.toUTCString().slice(0, 16) %></td>
-                    <td><%= expenses[i].description %></td>
-
-                <!-- Action buttons for the selected expense -->
-                <td>
-                    <!-- Edit the selected expense -->
-                    <a href="/expenses/edit/<%= expenses[i]._id %>" class="btn btn-primary btn-sm">Edit</a>
-
-                    <!-- Open the delete confirmation page -->
-                    <a href="/expenses/delete/<%= expenses[i]._id %>" class="btn btn-danger btn-sm">Delete</a>
-                </td>
-                
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Amount ($)</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Actions</th>
                 </tr>
-            <% } %>
-        </tbody>
-    </table>
+            </thead>
+
+            <!-- Display all expenses from the database -->
+            <tbody>
+                <% for (var i = 0; i < expenses.length; i++) { %>
+                    <tr>
+                        <td><%= expenses[i].name %></td>
+                        <td><%= expenses[i].category %></td>
+                        <td><%= expenses[i].amount %></td>
+                        <td><%= expenses[i].date.toUTCString().slice(0, 16) %></td>
+                        <td><%= expenses[i].description %></td>
+
+                        <!-- Action buttons for the selected expense -->
+                        <td>
+                            <!-- Edit the selected expense -->
+                            <a href="/expenses/edit/<%= expenses[i]._id %>" class="btn btn-primary btn-sm">Edit</a>
+
+                            <!-- Open the delete confirmation page -->
+                            <a href="/expenses/delete/<%= expenses[i]._id %>" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 
+<!-- JavaScript for budget calculation -->
+<script>
+    // Access the budget input and remaining budget elements
+    var budgetInput = document.getElementById("budget");
+    var remainingBudget = document.getElementById("remainingBudget");
+
+    // Get the total expenses
+    var total = "<%= totalExpenses %>";
+
+    // Calculate the remaining budget when the budget changes
+    budgetInput.addEventListener("change", function() {
+
+        // Check if the entered budget is valid
+        if (budgetInput.value == "" || budgetInput.value < 0) {
+            remainingBudget.textContent = "--";
+        } else {
+            // Subtract total expenses from the budget
+            var remaining = budgetInput.value - total;
+
+            // Display the remaining budget
+            remainingBudget.textContent = "$" + remaining;
+        }
+    });
+</script>
+
+<!-- Include footer -->
 <%- include('partials/footer') %>

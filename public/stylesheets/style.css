@@ -5,6 +5,7 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+    padding-bottom: 100px;
 }
 
 /* Navigation bar */
@@ -40,4 +41,230 @@ h1, h2, h4 {
     background-color: #3A2F2A !important;
     padding: 15px;
     border-top: 4px solid #D6A15E;
+}
+
+/* Expenses table */
+.table {
+    margin-top: 10px;
+    border: 1px solid #D6A15E;
+}
+
+/* Table headings */
+.table thead th {
+    background-color: #115E59;
+    color: white;
+    padding: 15px;
+    border: 1px solid #D6A15E;
+}
+
+/* Table cells */
+.table tbody td {
+    background-color: #FFFAF3;
+    color: #3A2F2A;
+    padding: 15px;
+    border: 1px solid #D6A15E;
+    vertical-align: middle;
+}
+
+/* Alternating table row colours */
+.table tbody tr:nth-child(even) td {
+    background-color: #EEDCC5;
+}
+
+/* Table row hover effect */
+.table tbody tr:hover td {
+    background-color: #F5E6D3;
+}
+
+/* Navigation bar spacing */
+.navbar {
+    padding: 15px 30px;
+}
+
+/* Spacing between navigation links */
+.nav-link {
+    margin-left: 15px;
+}
+
+/* Spacing between table action buttons */
+.table .btn {
+    margin-right: 5px;
+}
+
+/* Footer text alignment */
+.fixed-bottom {
+    text-align: center;
+}
+
+/* Form labels */
+.form-label {
+    color: #115E59;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Form input fields */
+.form-control {
+    background-color: #FFFAF3;
+    border: 1px solid #D6A15E;
+    color: #3A2F2A;
+    padding: 8px;
+}
+
+/* Input field focus effect */
+.form-control:focus {
+    border-color: #0F766E;
+    background-color: white;
+}
+
+/* Spacing between form fields */
+form .mb-3 {
+    margin-bottom: 12px !important;
+}
+
+/* Spacing between form buttons */
+form .btn {
+    margin-top: 10px;
+    margin-right: 8px;
+}
+
+/* Add and edit expense page layout */
+.expense-form {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Expense confirmation card */
+.expense-form .card {
+    background-color: #FFFAF3;
+    border: 1px solid #D6A15E;
+    border-radius: 8px;
+    color: #3A2F2A;
+}
+
+/* Expense details labels */
+.expense-form .card strong {
+    color: #115E59;
+}
+/* Home page welcome section */
+.welcome-section {
+    background-color: #FFFAF3;
+    border: 1px solid #D6A15E;
+    border-radius: 10px;
+    padding: 40px 25px;
+    margin-bottom: 30px;
+}
+
+/* Small introductory text */
+.welcome-section .welcome-label {
+    color: #115E59;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* Main welcome heading */
+.welcome-section h1 {
+    color: #115E59;
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Decorative golden line */
+.gold-line {
+    background-color: #D6A15E;
+    width: 65px;
+    height: 3px;
+    margin: 20px auto;
+}
+
+/* Welcome message */
+.welcome-section h4 {
+    color: #3A2F2A;
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* View My Expenses button */
+.welcome-section .btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+/* Website feature sections */
+.feature-box {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+/* Feature numbers */
+.feature-number {
+    color: #A87536;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Golden lines below feature numbers */
+.feature-box hr {
+    border: 1px solid #D6A15E;
+    opacity: 1;
+    margin: 15px 0;
+}
+
+/* Feature headings */
+.feature-box h4 {
+    color: #115E59;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Feature descriptions */
+.feature-box p {
+    color: #3A2F2A;
+    margin-bottom: 0;
+}
+/* Home page features heading */
+h3 {
+    color: #115E59;
+}
+
+/* Footer text styling */
+.fixed-bottom p {
+    color: #D6A15E;
+    font-size: 14px;
+    font-weight: normal;
+    text-align: center;
+    margin: 0;
+}
+/* Prevent table content from wrapping on small screens */
+.table th, .table td {
+    white-space: nowrap;
+}
+
+/* Style the budget summary cards */
+.budget-card {
+    background-color: #FFFAF3;
+    border: 1px solid #D6A15E;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Style the budget card headings */
+.budget-card h4 {
+    color: #115E59;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Style the calculated amounts */
+.budget-card h2 {
+    color: #115E59;
+    font-size: 32px;
+    font-weight: bold;
 }

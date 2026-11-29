@@ -1,0 +1,54 @@
+# PennyPath
+
+## About the Project
+
+PennyPath is a personal expense tracker web application. The application allows users to manage their daily expenses through a simple and user-friendly interface.
+
+## Features
+
+- Home page introducing the application.
+- View all expenses stored in the database.
+- Add new expenses.
+- Edit existing expenses.
+- Delete expenses with a confirmation page.
+- Consistent navigation bar and footer.
+- Responsive design using Bootstrap.
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- ExpressJS
+- EJS
+- Bootstrap
+- MongoDB Atlas
+- Mongoose
+- Git and GitHub
+
+## Project Structure
+
+- `bin/` – Application startup file.
+- `config/` – Database connection configuration.
+- `models/` – Expense schema and model.
+- `public/` – CSS and static files.
+- `routes/` – Application routes and CRUD operations.
+- `views/` – EJS pages and shared partials.
+- `app.js` – Main application file.
+- `.gitignore` – Excludes unnecessary and sensitive files.
+
+## CRUD Operations
+
+- **Create:** Add a new expense to the database.
+- **Read:** Retrieve and display existing expenses.
+- **Update:** Modify the details of an existing expense.
+- **Delete:** Remove an expense after user confirmation.
+
+## Developer
+
+Gehad Mohamed
+
+INFR3120 – Web and Scripting
+
+Assignment 3 – CRUD Operations

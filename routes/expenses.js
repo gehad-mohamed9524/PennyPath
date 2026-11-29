@@ -9,9 +9,18 @@ var Expense = mongoose.model('Expense');
 // Get all expenses from the database
 router.get('/', function(req, res, next) {
     Expense.find({}).then(function(expenses) {
+    // Variable to store the total amount spent
+    var totalExpenses = 0;
+
+    // Loop through all expenses and add their amounts
+    for (var i = 0; i < expenses.length; i++) {
+     totalExpenses = totalExpenses + expenses[i].amount;
+    }
+        // Display the expenses page with all expenses and the total amount
         res.render('expenses', {
             title: 'My Expenses',
-            expenses: expenses
+            expenses: expenses,
+            totalExpenses: totalExpenses
         });
     }).catch(function(err) {
         next(err);
