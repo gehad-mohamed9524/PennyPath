@@ -2,7 +2,7 @@
 
 ## About the Project
 
-PennyPath is a personal expense tracker web application. The application allows users to manage their daily expenses through a simple and user-friendly interface.
+PennyPath is a personal expense tracker web application that allows users to manage their daily expenses, calculate their total spending, and track their remaining budget through a simple and user-friendly interface.
 
 ## Features
 
@@ -13,6 +13,10 @@ PennyPath is a personal expense tracker web application. The application allows 
 - Delete expenses with a confirmation page.
 - Consistent navigation bar and footer.
 - Responsive design using Bootstrap.
+- Automatically calculates the total amount spent.
+- Allows users to enter a spending budget.
+- Calculates the remaining budget based on recorded expenses.
+Note: The budget is temporary and needs to be entered again when the page is reloaded. Expense records are stored permanently in MongoDB.
 
 ## Technologies Used
 
