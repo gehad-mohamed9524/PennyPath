@@ -49,6 +49,12 @@ Note: The budget is temporary and needs to be entered again when the page is rel
 - **Update:** Modify the details of an existing expense.
 - **Delete:** Remove an expense after user confirmation.
 
+## Styling
+
+- Bootstrap (https://getbootstrap.com/) was used for responsive layouts and UI components.
+- Custom CSS was created specifically for PennyPath to provide a unique design and appearance.
+
+
 ## Developer
 
 Gehad Mohamed
