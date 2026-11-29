@@ -51,4 +51,57 @@ router.post('/add', function(req, res, next) {
     });
 });
 
+// Display the edit form for the selected expense
+router.get('/edit/:id', function(req, res, next) {
+
+    // Get the ID of the selected expense
+    var id = req.params.id;
+
+    // Find the expense in the database using its ID
+    Expense.findById(id).then(function(expense) {
+
+        // Display the edit page with the existing expense details
+        res.render('edit', {
+            title: 'Edit Expense',
+            expense: expense
+        });
+
+    }).catch(function(err) {
+
+        // Handle errors when retrieving the expense
+        next(err);
+
+    });
+});
+
+
+// Update an existing expense in the database
+router.post('/edit/:id', function(req, res, next) {
+
+    // Get the ID of the selected expense
+    var id = req.params.id;
+
+    // Get the updated details from the submitted form
+    var updatedExpense = {
+        name: req.body.name,
+        category: req.body.category,
+        amount: req.body.amount,
+        date: req.body.date,
+        description: req.body.description
+    };
+
+    // Find the expense by its ID and update its details
+    Expense.findByIdAndUpdate(id, updatedExpense).then(function() {
+
+        // Return to the expenses page after updating
+        res.redirect('/expenses');
+
+    }).catch(function(err) {
+
+        // Handle errors if the expense cannot be updated
+        next(err);
+
+    });
+});
+
 module.exports = router;

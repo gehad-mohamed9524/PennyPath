@@ -19,6 +19,9 @@
                 <th>Amount ($)</th>
                 <th>Date</th>
                 <th>Description</th>
+
+                <!-- Column for expense management buttons -->
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -30,6 +33,12 @@
                     <td><%= expenses[i].amount %></td>
                     <td><%= expenses[i].date.toUTCString().slice(0, 16) %></td>
                     <td><%= expenses[i].description %></td>
+
+                <!-- Edit button for the selected expense -->
+                <td>
+                    <a href="/expenses/edit/<%= expenses[i]._id %>" class="btn btn-primary btn-sm">Edit</a>
+                </td>
+
                 </tr>
             <% } %>
         </tbody>
