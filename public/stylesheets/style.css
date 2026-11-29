@@ -1,8 +1,43 @@
+/* Main website background and text */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    background-color: #F5E6D3;
+    color: #3A2F2A;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
-a {
-  color: #00B7FF;
+/* Navigation bar */
+.navbar {
+    background-color: #115E59 !important;
+}
+
+/* Website name */
+.navbar-brand {
+    color: #D6A15E;
+    font-weight: bold;
+}
+
+/* Page headings */
+h1, h2, h4 {
+    color: #115E59;
+}
+
+/* Main buttons */
+.btn-primary {
+    background-color: #0F766E;
+    border-color: #0F766E;
+}
+
+/* Button hover effect */
+.btn-primary:hover {
+    background-color: #115E59;
+    border-color: #115E59;
+}
+
+/* Website footer */
+.fixed-bottom {
+    background-color: #3A2F2A !important;
+    padding: 15px;
+    border-top: 4px solid #D6A15E;
 }

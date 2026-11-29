@@ -19,6 +19,9 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Make Bootstrap files available to the website
+app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstrap')));
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 

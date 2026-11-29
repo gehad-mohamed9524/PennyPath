@@ -1,11 +1,25 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<!-- Include header and navigation -->
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<!-- Home page content -->
+<main class="container text-center mt-5">
+
+    <h1>Welcome to PennyPath</h1>
+
+    <h4>Track your spending, one penny at a time.</h4>
+
+    <p>
+        Manage your daily expenses and keep track of your
+        spending in one simple place.
+    </p>
+
+    <!-- Link to the expense list -->
+    <a href="/expenses" class="btn btn-primary">
+        View My Expenses
+    </a>
+
+</main>
+
+<!-- Include footer -->
+<%- include('partials/footer') %>
